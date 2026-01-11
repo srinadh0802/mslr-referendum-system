@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Election Commission Dashboard</title>
+
+    <!-- Link shared CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Election Commission Dashboard</h1>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <div class="actions">
+            <a href="/admin/create" class="btn-primary">Create Referendum</a>
+        </div>
+
+        <h2>All Referendums</h2>
+
+        {% if referendums %}
+            {% for ref in referendums %}
+                <div class="card">
+                    <h3>{{ ref["title"] }}</h3>
+                    <p>{{ ref["description"] }}</p>
+
+                    <p>
+                        Status:
+                        {% if ref["status"] == "open" %}
+                            <span class="status-open">OPEN</span>
+                        {% else %}
+                            <span class="status-closed">CLOSED</span>
+                        {% endif %}
+                    </p>
+
+                    <div class="card-actions">
+                        {% if ref["status"] == "closed" %}
+                            <a href="/admin/open/{{ ref['id'] }}" class="btn-secondary">Open</a>
+                        {% else %}
+                            <a href="/admin/close/{{ ref['id'] }}" class="btn-secondary">Close</a>
+                        {% endif %}
+
+                        <a href="/admin/results/{{ ref['id'] }}" class="btn-link">View Results</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No referendums created yet.</p>
+        {% endif %}
+
+        <div class="footer-actions">
+            <a href="/admin/logout" class="btn-link">Logout</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

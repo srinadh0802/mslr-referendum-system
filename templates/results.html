@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Voting Results</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Referendum Results</h1>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <div class="card">
+            <h2>{{ referendum.title }}</h2>
+
+            <ul>
+                {% for row in results %}
+                    <li>
+                        <strong>{{ row["option_text"] }}</strong> :
+                        {{ row["vote_count"] }} votes
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="footer-actions">
+                <a href="/admin/dashboard" class="btn-link">Back to Dashboard</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

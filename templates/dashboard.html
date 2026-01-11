@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voter Dashboard</title>
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="header">
+        <h2>Voter Dashboard</h2>
+    </div>
+
+    <div class="container">
+        <h3>Open Referendums</h3>
+
+        {% if referendums %}
+            {% for ref in referendums %}
+                <div class="card">
+                    <strong>{{ ref.title }}</strong>
+                    <p>{{ ref.description }}</p>
+
+                    <form method="post" action="/vote/{{ ref.id }}">
+                        {% for opt in ref.options %}
+                            <label>
+                                <input type="radio" name="option" value="{{ opt }}" required>
+                                {{ opt }}
+                            </label><br>
+                        {% endfor %}
+                        <br>
+                        <button type="submit">Vote</button>
+                    </form>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No open referendums at the moment.</p>
+        {% endif %}
+
+        <div class="footer">
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+/* ===== Global Styles ===== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+h2, h3 {
+    color: #2c3e50;
+}
+
+a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Container ===== */
+.container {
+    width: 80%;
+    margin: 30px auto;
+}
+
+/* ===== Cards ===== */
+.card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+/* ===== Buttons ===== */
+button {
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1558b0;
+}
+
+/* ===== Forms ===== */
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* ===== Header ===== */
+.header {
+    background-color: #1a73e8;
+    color: white;
+    padding: 15px;
+}
+
+/* ===== Footer ===== */
+.footer {
+    margin-top: 20px;
+    text-align: center;
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Referendum</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Create New Referendum</h1>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <div class="card">
+            <h2>Referendum Details</h2>
+
+            <form method="POST">
+
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" required></textarea>
+                </div>
+
+                <h3>Voting Options</h3>
+
+                <div class="form-group">
+                    <label>Option 1</label>
+                    <input type="text" name="option1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Option 2</label>
+                    <input type="text" name="option2" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Option 3</label>
+                    <input type="text" name="option3" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Option 4</label>
+                    <input type="text" name="option4" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Create Referendum</button>
+            </form>
+
+            <div class="footer-actions">
+                <a href="/admin/dashboard" class="btn-link">Back to Dashboard</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
